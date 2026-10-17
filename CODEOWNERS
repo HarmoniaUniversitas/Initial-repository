@@ -1,0 +1,41 @@
+# CODEOWNERS — Harmonia Universitas
+# Path-to-directorate mapping. See CHARTER.md and CONTRIBUTING.md.
+
+# Default review — Founder & Constitutional Steward
+*                                       @HarmoniaUniversitas
+
+# Constitutional and institutional
+/CHARTER.md                             @HarmoniaUniversitas
+/CONSTITUTION.md                        @HarmoniaUniversitas
+/AUTHORITY_MATRIX.md                    @HarmoniaUniversitas
+/STATUS_LABELS.md                       @HarmoniaUniversitas
+/SECURITY.md                            @HarmoniaUniversitas
+/CONTRIBUTING.md                        @HarmoniaUniversitas
+/CITATION.cff                           @HarmoniaUniversitas
+/LICENSE                                @HarmoniaUniversitas
+
+# Machine-readable spine
+/schemas/                               @HarmoniaUniversitas
+/provenance/                            @HarmoniaUniversitas
+/identity/                              @HarmoniaUniversitas
+/claims/                                @HarmoniaUniversitas
+/evidence/                              @HarmoniaUniversitas
+/validation/                            @HarmoniaUniversitas
+/MANIFEST.json                          @HarmoniaUniversitas
+
+# Preregistrations and experiments
+/preregistrations/                      @HarmoniaUniversitas
+/experiments/                           @HarmoniaUniversitas
+
+# Runtime and agents
+/agents/                                @HarmoniaUniversitas
+/Harmonia Agent/                        @HarmoniaUniversitas
+/ARC SOLVER/                            @HarmoniaUniversitas
+/.github/workflows/                     @HarmoniaUniversitas
+
+# Foundational framework
+/HU-2026-01/                            @HarmoniaUniversitas
+
+# Governance workflow
+/.github/ISSUE_TEMPLATE/                @HarmoniaUniversitas
+/.github/PULL_REQUEST_TEMPLATE.md       @HarmoniaUniversitas

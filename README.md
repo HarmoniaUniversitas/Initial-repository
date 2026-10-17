@@ -1,22 +1,67 @@
 # Harmonia Universitas
 
-Research and governance framework by Gregory Elvis Graziano. This repository currently contains a foundational paper, a ψ perturbation preregistration, and exploratory Python scaffolds. It does not yet contain a completed validation of ψ or a production governance kernel.
+**Status:** Pre-institutional research organization — foundational record
+**Institutional baseline:** Institutional Blueprint & Operating Package v1.0
+**Authority:** Founder-directed candidate; not self-authorizing
 
-## Start here
+---
 
-- [Foundational framework](HU-2026-01): guiding axiom, candidate stability functional, and verification discipline. It is a governance anchor, not an empirically verified scientific theory.
-- [HU-PR-01 preregistration](%CF%88%20Coherence%20Validation%20Under%20Perturbation): historical experimental plan. Its task IDs and some execution details remain unspecified in the committed text.
-- [Experiment scaffold](experiments/HU_PR_01_scaffold.py): uses a random stub `solve_task`; running it does not validate ψ on ARC tasks.
-- [Coherence monitor](agents/coherence_monitor.py): exploratory implementation. Its single-observation `verify_independence` heuristic cannot establish statistical independence; its drift detector compares mean ψ across windows, not the preregistered outcome correlations.
-- [Research state](docs/RESEARCH_STATE_2026-09-28.md): current evidence boundary and proposed next experiments.
-- [Artifact intake](docs/ARTIFACT_INTAKE.md): requirements for bringing work from chat and external laboratories into this repository.
+## What This Repository Is
 
-## Operating rule
+This repository hosts manuscripts, working papers, preregistrations, and
+governed artifacts of Harmonia Universitas (HU). It is the canonical
+public record.
 
-Models reason; they do not authorize. A producer cannot validate or canonically promote its own output. Keep claims, evidence, governance decisions, and executable results distinguishable. Preserve failed and inconclusive outcomes.
+It is **not** a scientific canon. No artifact in this repository claims
+physical validity, deployment readiness, or institutional authority
+unless it carries an explicit, authorized status label.
 
-## Current status
+## Non-Claims
 
-HU-PR-01 has no repository-visible real solver run or independently checked outcome bundle. Later Harmonia experiments and governance proposals discussed outside this repository are candidates for intake, not validated repository results. See the research state record before citing any result.
+- HU does not presently claim AGI, ASI, artificial sentience, or a
+  completed universal theory.
+- HU does not validate speculative physics, fusion, zero-point energy,
+  or biological claims by organizational adoption.
+- HU is not a legal entity, accredited university, regulator, or safety
+  certifier.
+- No claim becomes true because a founder, model, majority, or
+  institution repeats it.
 
-License: GPL-3.0 (see [LICENSE](LICENSE)).
+## Repository Structure
+
+| Path | Purpose |
+|---|---|
+| `CHARTER.md` | Mission, scope, authority, non-claims |
+| `CONSTITUTION.md` | Design principles, limits, amendment rule |
+| `AUTHORITY_MATRIX.md` | Who proposes / evaluates / authorizes / records |
+| `STATUS_LABELS.md` | Lifecycle taxonomy (Captured → Canonical) |
+| `schemas/` | Machine-readable artifact schemas |
+| `provenance/` | Custody, parent links, transformation history |
+| `identity/` | Agent IDs, attestation, revocation state |
+| `claims/` | Claim registry and lifecycle state |
+| `evidence/` | Evidence registry and contradiction log |
+| `validation/` | Verification attestations, replication receipts |
+| `experiments/` | Executable scaffolds and pipelines |
+| `preregistrations/` | Frozen protocols (HU-PR-01, -02, -03) |
+| `HU-2026-01/` | Foundational framework artifact |
+| `agents/` | Governed agent implementations |
+| `ARC SOLVER/` | Solver module |
+| `Harmonia Agent/` | Agent runtime |
+
+## Predecessor Record
+
+- HU-PR-01 — ψ Coherence Validation Under Perturbation
+  Registered 6 October 2026 · DOI 10.17605/OSF.IO/2EPJN
+- HU-PR-02 — Coherence Under Counterfactual Perturbation (v0.2 draft, not yet registered)
+- HU-PR-03 — Coherence as Structure, Not Memory (v0.1 draft, not yet registered)
+
+## Contact
+
+Gregory Graziano, Founder & Constitutional Steward
+nygreggraz2018@gmail.com
+
+## License
+
+See `LICENSE`. Institutional artifacts are released for research use.
+Pre-registrations and evidence packages are released under the terms
+specified in each artifact.

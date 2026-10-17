@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use any artifact from this repository, cite the specific artifact and this repository."
+title: "Harmonia Universitas — Initial Repository"
+abstract: >-
+  Manuscripts, working papers, preregistrations, and governed artifacts
+  of Harmonia Universitas. This repository is the canonical public
+  record of the institution's research program. It is not a scientific
+  canon.
+type: software
+authors:
+  - family-names: Graziano
+    given-names: Gregory
+    affiliation: "Harmonia Universitas"
+    email: nygreggraz2018@gmail.com
+repository-code: "https://github.com/HarmoniaUniversitas/Initial-repository"
+url: "https://github.com/HarmoniaUniversitas"
+license: "See LICENSE"
+version: "0.1.0-rc1"
+date-released: "2026-10-16"
+keywords:
+  - coherence
+  - preregistration
+  - reproducibility
+  - provenance
+  - evaluation
+preferred-citation:
+  type: report
+  title: "Institutional Blueprint & Operating Package v1.0"
+  authors:
+    - family-names: Graziano
+      given-names: Gregory
+  year: 2026
+  institution: "Harmonia Universitas"
+  status: "Candidate institutional baseline"
