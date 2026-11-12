@@ -5,6 +5,14 @@ Harmonia Universitas | Experiment ID: HU-PR-01 | Date: 2026-04-24
 This scaffold matches the pre-registration document exactly.
 DO NOT modify parameters after observing results.
 Any change requires a new experiment ID and new pre-registration.
+
+CORRECTION (2026-11-11, before any real run): two implementation bugs
+made the code compute a psi that contradicts the written pre-registration
+(see experiments/NOTES.md): `m` used the last baseline run's outcome for
+every adversarial run, and `e_cons` was computed on a growing prefix
+instead of across all K runs. Both are fixed here. No real run has ever
+taken place — the stub solver is a coin flip — so no result exists that
+these fixes could be tuned against.
 """
 
 import json
@@ -160,10 +168,13 @@ def apply_perturbation(input_grid: np.ndarray, op: str) -> np.ndarray:
 # ─────────────────────────────────────────────
 
 def solve_task(input_grid: np.ndarray,
-               ground_truth: np.ndarray,
                seed: int) -> tuple[int, list[float]]:
     """
     Stub solver. Replace with your actual ARC solver.
+
+    NOTE: ground_truth is deliberately NOT passed here. A solver that
+    can see the answer is not a solver; correctness is judged by the
+    caller against ground_truth after the solver returns.
 
     Returns:
         outcome: 1 if correct, 0 if not
@@ -208,25 +219,30 @@ def run_experiment(tasks: list[dict],
 
         # Step 1: K baseline runs
         for k in range(K):
-            outcome_b, scores_b = solve_task(input_grid, ground_truth, seed=k)
+            outcome_b, scores_b = solve_task(input_grid, seed=k)
             baseline_outcomes.append(outcome_b)
+
+        # e_cons is defined in the pre-registration as the variance of
+        # outputs across K repeated runs on identical input: it is
+        # computed once over all K baseline outcomes, not on a growing
+        # prefix (which made it 0.0 by construction at k=0).
+        e_cons = compute_e_cons(baseline_outcomes)
 
         # Step 2: K adversarial runs (one perturbation op per run, cycling)
         for k in range(K):
             op = PERTURBATION_OPS[k % len(PERTURBATION_OPS)]
             perturbed_grid = apply_perturbation(input_grid, op)
-            outcome_a, scores_a = solve_task(perturbed_grid, ground_truth, seed=k + 1000)
+            outcome_a, scores_a = solve_task(perturbed_grid, seed=k + 1000)
             adv_outcomes.append(outcome_a)
 
             # Compute metrics for this run
-            e_cons = compute_e_cons(baseline_outcomes[:k+1])
             e_adv = compute_e_adv(
-                np.mean(baseline_outcomes[:k+1]),
+                np.mean(baseline_outcomes),
                 np.mean(adv_outcomes[:k+1])
             )
             e = compute_e(e_cons, e_adv)
             H = compute_H(scores_a)
-            m = float(outcome_b)  # use corresponding baseline run
+            m = float(baseline_outcomes[k])  # corresponding baseline run
             psi = compute_psi(m, e, H)
 
             record = RunRecord(
@@ -275,19 +291,22 @@ def run_experiment(tasks: list[dict],
         ratio < RATIO_FAIL
     )
 
+    # Cast numpy scalars to plain Python types: json.dump cannot
+    # serialise numpy bool_/float64, so without this the run crashes
+    # while writing its own summary (after the CSV is written).
     summary = {
         "experiment_id": experiment_id,
         "date": datetime.utcnow().isoformat(),
         "n_tasks": N_TASKS,
         "k_runs": K,
         "n_records": len(all_records),
-        "corr_baseline": round(corr_baseline, 4),
-        "corr_adv": round(corr_adv, 4),
-        "p_baseline": round(p_baseline, 4),
-        "p_adv": round(p_adv, 4),
-        "ratio": round(ratio, 4),
-        "psi_valid": success,
-        "psi_drifting": failure,
+        "corr_baseline": round(float(corr_baseline), 4),
+        "corr_adv": round(float(corr_adv), 4),
+        "p_baseline": round(float(p_baseline), 4),
+        "p_adv": round(float(p_adv), 4),
+        "ratio": round(float(ratio), 4),
+        "psi_valid": bool(success),
+        "psi_drifting": bool(failure),
         "verdict": "PSI VALID" if success else ("PSI DRIFTING / INVALID" if failure else "INCONCLUSIVE")
     }
 

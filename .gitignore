@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+HU_PR_01_results*.csv
+HU_PR_01_results*_summary.json
