@@ -1,0 +1,24 @@
+# CI for the Harmonia ontology: runs on any change under ontology/.
+# Keep in .github/workflows/ontology-ci.yml in the repo.
+name: ontology-ci
+
+on:
+  push:
+    paths:
+      - 'ontology/**'
+  pull_request:
+    paths:
+      - 'ontology/**'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install rdflib
+        run: pip install rdflib
+      - name: Validate edit file
+        run: python3 ontology/validate.py ontology/harmonia-edit.ttl

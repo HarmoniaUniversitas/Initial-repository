@@ -1,0 +1,199 @@
+# Harmonia Universitas ontology — EDIT FILE (v0.1.0, DRAFT)
+#
+# This is the ONLY file to edit by hand. The release file
+# (harmonia.owl, RDF/XML) is generated from it; never edit the release
+# directly. Workflow, versioning, and decision log: see README.md and
+# DECISION_LOG.md in this directory.
+#
+# Upper ontology: BFO 2020 (ISO 21838-2). Imports: PROV-O (provenance),
+# ECO (evidence types), IAO (information artifacts). OBI is deferred to
+# the Harmonia-BOC wet-lab arm and is NOT imported here.
+#
+# Ontology IRI (provisional — the raw file URL once pushed; a purl
+# registration is a later decision, not assumed here):
+# https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl
+
+@prefix harmonia: <https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/BFO_> .
+@prefix iao: <http://purl.obolibrary.org/obo/IAO_> .
+@prefix eco: <http://purl.obolibrary.org/obo/ECO_> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl>
+    a owl:Ontology ;
+    rdfs:label "Harmonia Universitas ontology" ;
+    dcterms:created "2026-11-12"^^xsd:date ;
+    owl:versionInfo "0.1.0 DRAFT" ;
+    rdfs:comment "Domain ontology for the Harmonia Universitas programme: experiments, preregistrations, runs, claims, psi measurements, gate states, and the Guardian Triad. Built under BFO, importing PROV-O, ECO, and IAO. Status: draft, not registered, not adopted as canonical anywhere." ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo.owl> ,
+                <http://www.w3.org/ns/prov-o> ,
+                <http://purl.obolibrary.org/obo/eco.owl> ,
+                <http://purl.obolibrary.org/obo/iao.owl> .
+
+# ---------------------------------------------------------------------------
+# Classes
+# ---------------------------------------------------------------------------
+
+harmonia:Experiment a owl:Class ;
+    rdfs:subClassOf bfo:0000015 ;  # BFO: process
+    rdfs:label "experiment" ;
+    iao:0000115 "A planned process of investigation carried out under a preregistration, whose executions are runs and whose outcomes are claims." ;
+    rdfs:comment "Source: Harmonia Universitas programme; HU-PR-01 is the first instance. An experiment is a process, not a document: the preregistration is the document, the experiment is what happens." .
+
+harmonia:Preregistration a owl:Class ;
+    rdfs:subClassOf iao:0000104 ;  # IAO: plan specification
+    rdfs:label "preregistration" ;
+    iao:0000115 "An information content entity that specifies the design of an experiment — hypotheses, conditions, metrics, and decision rules — before any execution of that experiment, timestamped and frozen." ;
+    rdfs:comment "Source: HU-PR-01, OSF registration 2epjn (DOI 10.17605/OSF.IO/2EPJN). From freeze, any change is a timestamped amendment, not a silent edit." .
+
+harmonia:Run a owl:Class ;
+    rdfs:subClassOf bfo:0000015 ;  # BFO: process
+    rdfs:label "run" ;
+    iao:0000115 "A single execution of an experiment under its preregistration, producing candidate outputs and a psi measurement." ;
+    rdfs:comment "A run is an occurrent. The smoke tests of 2026-11-12 are runs of a harness, not runs of a registered experiment; the ontology distinguishes them only by what preregistration they fall under." .
+
+harmonia:Claim a owl:Class ;
+    rdfs:subClassOf iao:0000030 ;  # IAO: information content entity
+    rdfs:label "claim" ;
+    iao:0000115 "An information content entity asserted on the basis of evidence, carrying its evidence type, its assertion method, and its uncertainty." ;
+    rdfs:comment "Constitution: 'Uncertainty travels with the claim.' A claim without its evidence type, assertion method, and scope limits is not a Harmonia claim." .
+
+harmonia:PsiMeasurement a owl:Class ;
+    rdfs:subClassOf iao:0000109 ;  # IAO: measurement datum
+    rdfs:label "psi measurement" ;
+    iao:0000115 "A datum recording the value of psi, the coherence metric, for a run, computed as sigma(alpha*m - beta*e - gamma*H), where m is the match rate, e the error term, and H the entropy of candidate scores." ;
+    rdfs:comment "Source: HU-PR-01 scaffold, experiments/HU_PR_01_scaffold.py (alpha = beta = gamma = 1, w1 = w2 = 0.5). A psi measurement is a datum about a run, not a verdict about psi itself." .
+
+harmonia:GateStateRecord a owl:Class ;
+    rdfs:subClassOf iao:0000030 ;  # IAO: information content entity
+    rdfs:label "gate state record" ;
+    iao:0000115 "A record of the state of an execution gate at a stated time." ;
+    rdfs:comment "The gate matrix (experiments/HU_PR_01_GATE_MATRIX.md) is a collection of gate state records. States are recorded as individuals of this class; see the individuals below." .
+
+harmonia:GuardianRole a owl:Class ;
+    rdfs:subClassOf bfo:0000023 ;  # BFO: role
+    rdfs:label "Guardian role" ;
+    iao:0000115 "A role in the Guardian Triad, the three-role architecture through which psi is enforced." ;
+    rdfs:comment "Source: Harmonia Universitas ReadMe, 'The Guardian Triad'. The Adversary's structural independence from the Generator-Judge loop is what prevents psi drift from propagating." .
+
+harmonia:GeneratorRole a owl:Class ;
+    rdfs:subClassOf harmonia:GuardianRole ;
+    rdfs:label "Generator role" ;
+    iao:0000115 "A Guardian role that produces candidate outputs." ;
+    rdfs:comment "G1 in the Guardian Triad (ReadMe)." .
+
+harmonia:AdversaryRole a owl:Class ;
+    rdfs:subClassOf harmonia:GuardianRole ;
+    rdfs:label "Adversary role" ;
+    iao:0000115 "A Guardian role that applies structured perturbations to stress-test outputs." ;
+    rdfs:comment "G2 in the Guardian Triad (ReadMe). Structurally independent from the Generator-Judge loop." .
+
+harmonia:JudgeRole a owl:Class ;
+    rdfs:subClassOf harmonia:GuardianRole ;
+    rdfs:label "Judge role" ;
+    iao:0000115 "A Guardian role that evaluates outputs via psi and gates acceptance or recursion." ;
+    rdfs:comment "G3 in the Guardian Triad (ReadMe)." .
+
+harmonia:IndependentEvaluatorRole a owl:Class ;
+    rdfs:subClassOf bfo:0000023 ;  # BFO: role
+    rdfs:label "independent evaluator role" ;
+    iao:0000115 "A role borne by a party that executes or scores an experiment while being separate from the party that designed it and from the party that supplied the candidate." ;
+    rdfs:comment "Source: HU-EVAL-01 v1.0 (frozen 2026-11-01): four separated parties (task creators, evaluator, auditor, provider). Muse/Noor never bears this role." .
+
+harmonia:AuditorRole a owl:Class ;
+    rdfs:subClassOf bfo:0000023 ;  # BFO: role
+    rdfs:label "auditor role" ;
+    iao:0000115 "A role borne by a party that re-scores a blind sample of an experiment's outputs, holds an escrow copy of the tasks, and verifies the candidate version, without executing the experiment." ;
+    rdfs:comment "Source: HU-EVAL-01 v1.0 and the HU-EVAL-01 option C pilot design (2026-11-11): the auditor is named before the run and blind re-scores a random 20%." .
+
+# ---------------------------------------------------------------------------
+# Gate states (individuals of harmonia:GateStateRecord)
+# ---------------------------------------------------------------------------
+
+harmonia:implemented a harmonia:GateStateRecord ;
+    rdfs:label "implemented" ;
+    iao:0000115 "Gate state: the required work exists and is verified." .
+
+harmonia:blocked a harmonia:GateStateRecord ;
+    rdfs:label "blocked" ;
+    iao:0000115 "Gate state: the required work cannot proceed; an external input or decision is missing." .
+
+harmonia:unresolved a harmonia:GateStateRecord ;
+    rdfs:label "unresolved" ;
+    iao:0000115 "Gate state: a known discrepancy or question has no decision recorded." .
+
+harmonia:incomplete a harmonia:GateStateRecord ;
+    rdfs:label "incomplete" ;
+    iao:0000115 "Gate state: the required work is partly done and not yet sufficient." .
+
+harmonia:undecided a harmonia:GateStateRecord ;
+    rdfs:label "undecided" ;
+    iao:0000115 "Gate state: a decision is required and none has been recorded." .
+
+harmonia:notYet a harmonia:GateStateRecord ;
+    rdfs:label "not yet" ;
+    iao:0000115 "Gate state: the required work has not been started." .
+
+harmonia:notRun a harmonia:GateStateRecord ;
+    rdfs:label "not run" ;
+    iao:0000115 "Gate state: no execution has taken place." .
+
+harmonia:noneRecorded a harmonia:GateStateRecord ;
+    rdfs:label "none" ;
+    iao:0000115 "Gate state: no evidence of the required thing exists." .
+
+# ---------------------------------------------------------------------------
+# Object properties (PROV-O properties are reused where they fit; these are
+# the Harmonia-specific ones only)
+# ---------------------------------------------------------------------------
+
+harmonia:hasPreregistration a owl:ObjectProperty ;
+    rdfs:label "has preregistration" ;
+    rdfs:domain harmonia:Experiment ;
+    rdfs:range harmonia:Preregistration ;
+    iao:0000115 "Relates an experiment to the preregistration that specifies its design." .
+
+harmonia:hasRun a owl:ObjectProperty ;
+    rdfs:label "has run" ;
+    rdfs:domain harmonia:Experiment ;
+    rdfs:range harmonia:Run ;
+    iao:0000115 "Relates an experiment to one of its executions." .
+
+harmonia:hasPsiMeasurement a owl:ObjectProperty ;
+    rdfs:label "has psi measurement" ;
+    rdfs:domain harmonia:Run ;
+    rdfs:range harmonia:PsiMeasurement ;
+    iao:0000115 "Relates a run to the psi measurement computed for it." .
+
+harmonia:hasGateState a owl:ObjectProperty ;
+    rdfs:label "has gate state" ;
+    rdfs:domain harmonia:Experiment ;
+    rdfs:range harmonia:GateStateRecord ;
+    iao:0000115 "Relates an experiment to a record of one of its execution gates' states." .
+
+harmonia:hasEvidence a owl:ObjectProperty ;
+    rdfs:label "has evidence" ;
+    rdfs:domain harmonia:Claim ;
+    rdfs:range eco:0000000 ;  # ECO: evidence
+    iao:0000115 "Relates a claim to the type of evidence supporting it, as an ECO evidence class." .
+
+harmonia:hasGuardianRole a owl:ObjectProperty ;
+    rdfs:label "has Guardian role" ;
+    rdfs:domain harmonia:Run ;
+    rdfs:range harmonia:GuardianRole ;
+    iao:0000115 "Relates a run to a Guardian role borne by an agent participating in it." .
+
+# ---------------------------------------------------------------------------
+# Data property
+# ---------------------------------------------------------------------------
+
+harmonia:hasNumericValue a owl:DatatypeProperty ;
+    rdfs:label "has numeric value" ;
+    rdfs:domain harmonia:PsiMeasurement ;
+    rdfs:range xsd:decimal ;
+    iao:0000115 "The numeric value of a psi measurement." .

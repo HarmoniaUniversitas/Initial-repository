@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dcterms="http://purl.org/dc/terms/"
+   xmlns:ns1="http://purl.obolibrary.org/obo/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#noneRecorded">
+    <rdf:type rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#GateStateRecord"/>
+    <rdfs:label>none</rdfs:label>
+    <ns1:IAO_0000115>Gate state: no evidence of the required thing exists.</ns1:IAO_0000115>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#hasEvidence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has evidence</rdfs:label>
+    <rdfs:domain rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#Claim"/>
+    <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/ECO_0000000"/>
+    <ns1:IAO_0000115>Relates a claim to the type of evidence supporting it, as an ECO evidence class.</ns1:IAO_0000115>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#AuditorRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000023"/>
+    <rdfs:label>auditor role</rdfs:label>
+    <ns1:IAO_0000115>A role borne by a party that re-scores a blind sample of an experiment's outputs, holds an escrow copy of the tasks, and verifies the candidate version, without executing the experiment.</ns1:IAO_0000115>
+    <rdfs:comment>Source: HU-EVAL-01 v1.0 and the HU-EVAL-01 option C pilot design (2026-11-11): the auditor is named before the run and blind re-scores a random 20%.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#hasPsiMeasurement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has psi measurement</rdfs:label>
+    <rdfs:domain rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#Run"/>
+    <rdfs:range rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#PsiMeasurement"/>
+    <ns1:IAO_0000115>Relates a run to the psi measurement computed for it.</ns1:IAO_0000115>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#Claim">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000030"/>
+    <rdfs:label>claim</rdfs:label>
+    <ns1:IAO_0000115>An information content entity asserted on the basis of evidence, carrying its evidence type, its assertion method, and its uncertainty.</ns1:IAO_0000115>
+    <rdfs:comment>Constitution: 'Uncertainty travels with the claim.' A claim without its evidence type, assertion method, and scope limits is not a Harmonia claim.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#IndependentEvaluatorRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000023"/>
+    <rdfs:label>independent evaluator role</rdfs:label>
+    <ns1:IAO_0000115>A role borne by a party that executes or scores an experiment while being separate from the party that designed it and from the party that supplied the candidate.</ns1:IAO_0000115>
+    <rdfs:comment>Source: HU-EVAL-01 v1.0 (frozen 2026-11-01): four separated parties (task creators, evaluator, auditor, provider). Muse/Noor never bears this role.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#notYet">
+    <rdf:type rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#GateStateRecord"/>
+    <rdfs:label>not yet</rdfs:label>
+    <ns1:IAO_0000115>Gate state: the required work has not been started.</ns1:IAO_0000115>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#GeneratorRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#GuardianRole"/>
+    <rdfs:label>Generator role</rdfs:label>
+    <ns1:IAO_0000115>A Guardian role that produces candidate outputs.</ns1:IAO_0000115>
+    <rdfs:comment>G1 in the Guardian Triad (ReadMe).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#hasRun">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has run</rdfs:label>
+    <rdfs:domain rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#Experiment"/>
+    <rdfs:range rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#Run"/>
+    <ns1:IAO_0000115>Relates an experiment to one of its executions.</ns1:IAO_0000115>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#GuardianRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000023"/>
+    <rdfs:label>Guardian role</rdfs:label>
+    <ns1:IAO_0000115>A role in the Guardian Triad, the three-role architecture through which psi is enforced.</ns1:IAO_0000115>
+    <rdfs:comment>Source: Harmonia Universitas ReadMe, 'The Guardian Triad'. The Adversary's structural independence from the Generator-Judge loop is what prevents psi drift from propagating.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label>Harmonia Universitas ontology</rdfs:label>
+    <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-12</dcterms:created>
+    <owl:versionInfo>0.1.0 DRAFT</owl:versionInfo>
+    <rdfs:comment>Domain ontology for the Harmonia Universitas programme: experiments, preregistrations, runs, claims, psi measurements, gate states, and the Guardian Triad. Built under BFO, importing PROV-O, ECO, and IAO. Status: draft, not registered, not adopted as canonical anywhere.</rdfs:comment>
+    <owl:imports rdf:resource="http://purl.obolibrary.org/obo/bfo.owl"/>
+    <owl:imports rdf:resource="http://www.w3.org/ns/prov-o"/>
+    <owl:imports rdf:resource="http://purl.obolibrary.org/obo/eco.owl"/>
+    <owl:imports rdf:resource="http://purl.obolibrary.org/obo/iao.owl"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#Preregistration">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000104"/>
+    <rdfs:label>preregistration</rdfs:label>
+    <ns1:IAO_0000115>An information content entity that specifies the design of an experiment — hypotheses, conditions, metrics, and decision rules — before any execution of that experiment, timestamped and frozen.</ns1:IAO_0000115>
+    <rdfs:comment>Source: HU-PR-01, OSF registration 2epjn (DOI 10.17605/OSF.IO/2EPJN). From freeze, any change is a timestamped amendment, not a silent edit.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#Run">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000015"/>
+    <rdfs:label>run</rdfs:label>
+    <ns1:IAO_0000115>A single execution of an experiment under its preregistration, producing candidate outputs and a psi measurement.</ns1:IAO_0000115>
+    <rdfs:comment>A run is an occurrent. The smoke tests of 2026-11-12 are runs of a harness, not runs of a registered experiment; the ontology distinguishes them only by what preregistration they fall under.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#hasGateState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has gate state</rdfs:label>
+    <rdfs:domain rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#Experiment"/>
+    <rdfs:range rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#GateStateRecord"/>
+    <ns1:IAO_0000115>Relates an experiment to a record of one of its execution gates' states.</ns1:IAO_0000115>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#undecided">
+    <rdf:type rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#GateStateRecord"/>
+    <rdfs:label>undecided</rdfs:label>
+    <ns1:IAO_0000115>Gate state: a decision is required and none has been recorded.</ns1:IAO_0000115>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#Experiment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000015"/>
+    <rdfs:label>experiment</rdfs:label>
+    <ns1:IAO_0000115>A planned process of investigation carried out under a preregistration, whose executions are runs and whose outcomes are claims.</ns1:IAO_0000115>
+    <rdfs:comment>Source: Harmonia Universitas programme; HU-PR-01 is the first instance. An experiment is a process, not a document: the preregistration is the document, the experiment is what happens.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#PsiMeasurement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000109"/>
+    <rdfs:label>psi measurement</rdfs:label>
+    <ns1:IAO_0000115>A datum recording the value of psi, the coherence metric, for a run, computed as sigma(alpha*m - beta*e - gamma*H), where m is the match rate, e the error term, and H the entropy of candidate scores.</ns1:IAO_0000115>
+    <rdfs:comment>Source: HU-PR-01 scaffold, experiments/HU_PR_01_scaffold.py (alpha = beta = gamma = 1, w1 = w2 = 0.5). A psi measurement is a datum about a run, not a verdict about psi itself.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#hasPreregistration">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has preregistration</rdfs:label>
+    <rdfs:domain rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#Experiment"/>
+    <rdfs:range rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#Preregistration"/>
+    <ns1:IAO_0000115>Relates an experiment to the preregistration that specifies its design.</ns1:IAO_0000115>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#hasNumericValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>has numeric value</rdfs:label>
+    <rdfs:domain rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#PsiMeasurement"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <ns1:IAO_0000115>The numeric value of a psi measurement.</ns1:IAO_0000115>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#AdversaryRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#GuardianRole"/>
+    <rdfs:label>Adversary role</rdfs:label>
+    <ns1:IAO_0000115>A Guardian role that applies structured perturbations to stress-test outputs.</ns1:IAO_0000115>
+    <rdfs:comment>G2 in the Guardian Triad (ReadMe). Structurally independent from the Generator-Judge loop.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#JudgeRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#GuardianRole"/>
+    <rdfs:label>Judge role</rdfs:label>
+    <ns1:IAO_0000115>A Guardian role that evaluates outputs via psi and gates acceptance or recursion.</ns1:IAO_0000115>
+    <rdfs:comment>G3 in the Guardian Triad (ReadMe).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#incomplete">
+    <rdf:type rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#GateStateRecord"/>
+    <rdfs:label>incomplete</rdfs:label>
+    <ns1:IAO_0000115>Gate state: the required work is partly done and not yet sufficient.</ns1:IAO_0000115>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#GateStateRecord">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000030"/>
+    <rdfs:label>gate state record</rdfs:label>
+    <ns1:IAO_0000115>A record of the state of an execution gate at a stated time.</ns1:IAO_0000115>
+    <rdfs:comment>The gate matrix (experiments/HU_PR_01_GATE_MATRIX.md) is a collection of gate state records. States are recorded as individuals of this class; see the individuals below.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#unresolved">
+    <rdf:type rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#GateStateRecord"/>
+    <rdfs:label>unresolved</rdfs:label>
+    <ns1:IAO_0000115>Gate state: a known discrepancy or question has no decision recorded.</ns1:IAO_0000115>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#blocked">
+    <rdf:type rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#GateStateRecord"/>
+    <rdfs:label>blocked</rdfs:label>
+    <ns1:IAO_0000115>Gate state: the required work cannot proceed; an external input or decision is missing.</ns1:IAO_0000115>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#implemented">
+    <rdf:type rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#GateStateRecord"/>
+    <rdfs:label>implemented</rdfs:label>
+    <ns1:IAO_0000115>Gate state: the required work exists and is verified.</ns1:IAO_0000115>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#notRun">
+    <rdf:type rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#GateStateRecord"/>
+    <rdfs:label>not run</rdfs:label>
+    <ns1:IAO_0000115>Gate state: no execution has taken place.</ns1:IAO_0000115>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#hasGuardianRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>has Guardian role</rdfs:label>
+    <rdfs:domain rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#Run"/>
+    <rdfs:range rdf:resource="https://raw.githubusercontent.com/HarmoniaUniversitas/Initial-repository/governance-intake-2026-09-28/ontology/harmonia.owl#GuardianRole"/>
+    <ns1:IAO_0000115>Relates a run to a Guardian role borne by an agent participating in it.</ns1:IAO_0000115>
+  </rdf:Description>
+</rdf:RDF>
