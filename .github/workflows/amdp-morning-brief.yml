@@ -1,0 +1,60 @@
+name: AMDP Morning Evidence Brief
+
+on:
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate evidence brief
+        run: python scripts/amdp_morning_brief.py
+
+      - name: Propose dated report
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          report_date=$(date -u +%F)
+          branch="amdp/morning-brief-$report_date"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git switch -C "$branch"
+          git add "reports/amdp/$report_date.md"
+          if git diff --cached --quiet; then
+            echo "No new report content"
+            exit 0
+          fi
+
+          git commit -m "Add AMDP morning evidence brief for $report_date"
+          git push --force-with-lease origin "$branch"
+
+          if gh pr view "$branch" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh pr edit "$branch" --repo "$GITHUB_REPOSITORY" \
+              --title "AMDP morning evidence brief — $report_date" \
+              --body "Automated evidence inventory generated on $report_date. Human review is required before any evidence-register promotion."
+          else
+            gh pr create --repo "$GITHUB_REPOSITORY" \
+              --base main --head "$branch" \
+              --title "AMDP morning evidence brief — $report_date" \
+              --body "Automated evidence inventory generated on $report_date. Human review is required before any evidence-register promotion."
+          fi
